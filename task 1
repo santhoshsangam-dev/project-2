@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dizzle – Influencer Marketing App</title>
+
+  <!-- CSS -->
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0d0d1f;
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      padding: 80px 20px;
+      background: linear-gradient(135deg, black, violet);
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 30px;
+      background: white;
+      color: black;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    section {
+      padding: 50px 20px;
+    }
+
+    .card {
+      background: #1a1a2e;
+      padding: 30px;
+      width: 300px;
+      margin: 40px auto;
+      border-radius: 10px;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: violet;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .dashboard {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .box {
+      background: #1a1a2e;
+      padding: 25px;
+      width: 200px;
+      border-radius: 10px;
+    }
+
+    footer {
+      padding: 20px;
+      background: black;
+      margin-top: 50px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LANDING PAGE -->
+  <div id="home">
+    <header>
+      <h1>DIZZLE</h1>
+      <p>Connecting Brands with Influencers</p>
+      <button class="btn" onclick="showLogin()">Get Started</button>
+    </header>
+
+    <section>
+      <h2>How It Works</h2>
+      <ol>
+        <li>Brands create campaigns</li>
+        <li>Influencers apply</li>
+        <li>Brands select influencers</li>
+        <li>Promotion & payment</li>
+      </ol>
+    </section>
+  </div>
+
+  <!-- LOGIN PAGE -->
+  <div id="login" class="hidden">
+    <div class="card">
+      <h2>Login</h2>
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <p><a href="#" onclick="showSignup()">Create account</a></p>
+    </div>
+  </div>
+
+  <!-- SIGNUP PAGE -->
+  <div id="signup" class="hidden">
+    <div class="card">
+      <h2>Signup</h2>
+      <input type="text" placeholder="Name">
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Password">
+      <button onclick="signup()">Signup</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="hidden">
+    <h1>Dashboard</h1>
+    <p>Welcome to Dizzle App</p>
+
+    <div class="dashboard">
+      <div class="box">Create Campaign</div>
+      <div class="box">View Influencers</div>
+      <div class="box">Chat & Payments</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Dizzle</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    function hideAll() {
+      document.getElementById("home").classList.add("hidden");
+      document.getElementById("login").classList.add("hidden");
+      document.getElementById("signup").classList.add("hidden");
+      document.getElementById("dashboard").classList.add("hidden");
+    }
+
+    function showLogin() {
+      hideAll();
+      document.getElementById("login").classList.remove("hidden");
+    }
+
+    function showSignup() {
+      hideAll();
+      document.getElementById("signup").classList.remove("hidden");
+    }
+
+    function login() {
+      alert("Login successful (Demo)");
+      hideAll();
+      document.getElementById("dashboard").classList.remove("hidden");
+    }
+
+    function signup() {
+      alert("Account created (Demo)");
+      showLogin();
+    }
+  </script>
+
+</body>
+</html>
